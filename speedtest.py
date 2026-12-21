@@ -55,7 +55,7 @@ with ThreadPoolExecutor(max_workers=10) as ex:
         if mbps is None:
             results.append(line)
         else:
-            results.append(f"{line}#{mbps:.2f}Mbps")
+            results.append(f"{line}--{mbps:.2f}Mbps")
 
 # 按 ms 升序排序
 results.sort(key=get_ms)
