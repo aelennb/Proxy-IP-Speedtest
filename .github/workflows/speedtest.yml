@@ -1,0 +1,33 @@
+name: IP Speedtest
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'IP.txt'
+
+jobs:
+  speedtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check curl
+        run: curl --version
+
+      - name: Run speedtest
+        run: python speedtest.py
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: speedtest-result
+          path: IP-speed.txt
