@@ -60,6 +60,6 @@ with ThreadPoolExecutor(max_workers=10) as ex:
 # 按 ms 升序排序
 results.sort(key=get_ms)
 
-out = SRC.with_name("IP-speed.txt")
+out = SRC.with_name("CF-Proxy-IP.txt")
 out.write_text("\n".join(results) + "\n", encoding="utf-8")
 print(f"已输出: {out}")
