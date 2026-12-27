@@ -6,6 +6,9 @@ on:
     paths:
       - 'IP.txt'
 
+permissions:
+  contents: write
+
 jobs:
   speedtest:
     runs-on: ubuntu-latest
@@ -26,8 +29,33 @@ jobs:
       - name: Run speedtest
         run: python speedtest.py
 
-      - name: Upload result
+      - name: Verify output file
+        run: |
+          ls -la
+          if [ ! -f CF-Proxy-IP.txt ]; then
+            echo "CF-Proxy-IP.txt 不存在，测速脚本没有生成输出文件"
+            exit 1
+          fi
+
+      - name: Upload result artifact
         uses: actions/upload-artifact@v4
         with:
           name: speedtest-result
           path: CF-Proxy-IP.txt
+
+      - name: Get current date
+        id: date
+        run: |
+          export TZ='Asia/Shanghai'
+          echo "tag=$(date +'%y-%m-%d')" >> "$GITHUB_OUTPUT"
+          echo "title=$(date +'%Y年%-m月%-d日')" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.date.outputs.tag }}
+          name: ${{ steps.date.outputs.title }}
+          body: CloudFlare的第三方反代IP
+          files: CF-Proxy-IP.txt
+          draft: false
+          prerelease: false
